@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RECAST — Guide d'utilisation (FR)</title>
+  <meta name="description" content="Guide en français de RECAST, application macOS locale de renommage par lots.">
+  <style>
+    :root{
+      --ink:#101826; --muted:#5a6672; --teal:#235a56; --teal2:#3a8a80; --amber:#f2c14e;
+      --bg:#f6f8f8; --card:#ffffff; --line:#d8dee4;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef4f4 0%,var(--bg) 180px)}
+    .wrap{max-width:980px;margin:0 auto;padding:32px 20px 56px}
+    header{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 28px 22px;box-shadow:0 6px 24px rgba(16,24,38,.05)}
+    .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal2);margin-bottom:10px}
+    h1{margin:0 0 8px;font-size:34px;line-height:1.15;color:var(--ink)}
+    .lead{margin:0;color:var(--muted);max-width:780px}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;background:#eef6f5;color:var(--teal);border:1px solid #d6e8e6}
+    main{margin-top:20px;display:grid;gap:16px}
+    section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+    h2{margin:0 0 10px;font-size:22px;line-height:1.25;color:var(--teal)}
+    h3{margin:18px 0 8px;font-size:16px;color:var(--ink)}
+    p{margin:0 0 12px}
+    ul{margin:0 0 12px 20px;padding:0}
+    li{margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfcfc}
+    .box h3{margin-top:0;color:var(--teal2)}
+    table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px}
+    th,td{border:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left}
+    th{background:var(--teal);color:#fff;font-weight:700}
+    tr:nth-child(even) td{background:#f7fafa}
+    code{background:#f2f5f7;padding:2px 5px;border-radius:5px;font-size:.92em}
+    .note{border-left:4px solid var(--amber);padding:10px 14px;background:#fffaf0;border-radius:0 10px 10px 0;color:#5a4a1a}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:640px){h1{font-size:28px}section,header{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Guide en français</div>
+      <h1>RECAST — Guide d'utilisation</h1>
+      <p class="lead">RECAST est une application macOS de renommage par lots pour fichiers audio, vidéo et documents. Elle aide à transformer des noms de fichiers hétérogènes en noms cohérents, lisibles et exploitables, tout en laissant l'utilisateur garder le contrôle avant toute modification.</p>
+      <div class="badges">
+        <span class="badge">Fonctionne en local sur Mac</span>
+        <span class="badge">Aucune connexion Internet requise</span>
+        <span class="badge">Aperçu obligatoire avant renommage</span>
+        <span class="badge">Annulation possible</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. À quoi sert l'application</h2>
+        <p>RECAST sert à renommer rapidement un ensemble de fichiers selon une logique claire. Elle est conçue pour les cas où les noms de fichiers contiennent des informations utiles mais mal organisées : numéros d'épisode, dates, versions, langues, rôles audio, formats, noms de projets, etc.</p>
+        <ul>
+          <li><strong>Renommage par lots :</strong> traiter plusieurs fichiers en une seule opération.</li>
+          <li><strong>Renommage par instruction :</strong> décrire la modification souhaitée en français ou en anglais (remplacer, ajouter, supprimer, insérer avant/après un texte, une extension ou une série de chiffres).</li>
+          <li><strong>Règles conditionnelles :</strong> appliquer une action uniquement aux fichiers qui correspondent à un critère (par exemple un type de piste, un mot présent dans le nom, ou un format détecté).</li>
+          <li><strong>Aperçu immédiat :</strong> voir le nom d'origine et le nom proposé avant validation.</li>
+          <li><strong>Traitement local :</strong> les fichiers restent sur l'ordinateur de l'utilisateur.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Ce que l'application fait techniquement</h2>
+        <p>Sur le plan technique, RECAST enchaîne plusieurs étapes de traitement local. Le détail des composants internes n'est pas nécessaire pour l'utilisation ; l'important est le comportement observable de l'application.</p>
+        <div class="grid">
+          <div class="box">
+            <h3>Analyse des fichiers</h3>
+            <p>À l'ajout d'un fichier ou d'un dossier, l'application lit les informations disponibles (nom, extension, métadonnées accessibles) et établit une proposition de contexte pour chaque élément. Pour les médias, elle peut aussi déduire des caractéristiques utiles comme le rôle ou la configuration de piste lorsque l'information est disponible.</p>
+          </div>
+          <div class="box">
+            <h3>Interprétation de la consigne</h3>
+            <p>La consigne saisie par l'utilisateur est analysée pour produire des règles de renommage structurées. L'application privilégie une interprétation déterministe des demandes explicites. Si une phrase est ambiguë ou non reconnue, une assistance locale peut aider à la reformuler en règles modifiables.</p>
+          </div>
+          <div class="box">
+            <h3>Simulation du résultat</h3>
+            <p>Les règles sont appliquées sur une copie logique des noms (pas sur les fichiers eux-mêmes) afin de produire un aperçu. Cette simulation permet de vérifier l'effet réel de la consigne, y compris sur des lots mixtes.</p>
+          </div>
+          <div class="box">
+            <h3>Validation avant exécution</h3>
+            <p>Avant de renommer, l'application vérifie la cohérence du lot : noms vides, caractères problématiques, collisions entre fichiers, conflits avec des fichiers existants, ou règles produisant un résultat non sûr. En cas de risque, l'opération est bloquée.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Fonctionnement pas à pas</h2>
+        <table>
+          <thead>
+            <tr><th>Étape</th><th>Action utilisateur</th><th>Comportement de l'application</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Import</td><td>Ajouter des fichiers ou un dossier.</td><td>L'application liste les éléments pris en charge et prépare leur analyse.</td></tr>
+            <tr><td>2. Consigne</td><td>Saisir une instruction de renommage.</td><td>L'application traduit la consigne en règles et met à jour l'aperçu.</td></tr>
+            <tr><td>3. Vérification</td><td>Contrôler les noms proposés.</td><td>Chaque ligne affiche l'ancien nom et le nouveau nom proposé.</td></tr>
+            <tr><td>4. Ajustement</td><td>Corriger manuellement si nécessaire.</td><td>Les champs/règles peuvent être affinés sans relancer tout le lot.</td></tr>
+            <tr><td>5. Application</td><td>Lancer le renommage.</td><td>L'application applique uniquement les changements validés.</td></tr>
+            <tr><td>6. Retour arrière</td><td>Utiliser Annuler si besoin.</td><td>Le lot précédent peut être rétabli.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>4. Types de consignes comprises</h2>
+        <p>L'application vise des instructions naturelles et explicites. Les exemples ci-dessous illustrent le type de demandes prises en charge.</p>
+        <table>
+          <thead>
+            <tr><th>Objectif</th><th>Exemple de consigne</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Remplacer un texte</td><td><code>remplace _ORIG_ par _FINAL_</code></td></tr>
+            <tr><td>Modifier plusieurs éléments</td><td><code>remplace 102 par Ep102 et remplace 20261112 par 20261127</code></td></tr>
+            <tr><td>Insérer après un texte</td><td><code>ajoute _VF_ après GHOSTS_</code></td></tr>
+            <tr><td>Insérer avant l'extension</td><td><code>ajoute 20261211_ avant .wav</code></td></tr>
+            <tr><td>Insérer après des chiffres</td><td><code>ajoute (_MOMO_) après les 3 premiers chiffres</code></td></tr>
+            <tr><td>Supprimer un texte</td><td><code>supprime _ORIG_ et _PROD_</code></td></tr>
+            <tr><td>Appliquer une condition</td><td><code>sur les pistes 5.1 ajoute (Burn_) après GHOSTS_</code></td></tr>
+            <tr><td>Instruction en anglais</td><td><code>add (Burn_) after GHOSTS_ on 2.0 tracks</code></td></tr>
+          </tbody>
+        </table>
+        <p class="note"><strong>Bon réflexe :</strong> pour un résultat fiable, privilégier des consignes courtes, explicites, avec les textes exacts à remplacer ou à insérer.</p>
+      </section>
+
+      <section>
+        <h2>5. Garanties de sécurité</h2>
+        <ul>
+          <li><strong>Aucun renommage à l'aveugle :</strong> l'aperçu est affiché avant application.</li>
+          <li><strong>Blocage des collisions :</strong> si deux fichiers aboutissent au même nom, ou si un nom cible existe déjà, l'opération est refusée.</li>
+          <li><strong>Protection contre les noms invalides :</strong> les noms sont nettoyés/validés pour éviter les caractères ou formes problématiques.</li>
+          <li><strong>Annulation :</strong> un journal d'opération permet de revenir en arrière après un lot.</li>
+          <li><strong>Traitement local :</strong> les opérations de renommage et d'analyse sont effectuées sur la machine de l'utilisateur.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Limites connues</h2>
+        <ul>
+          <li>Une consigne trop vague peut nécessiter une reformulation plus précise.</li>
+          <li>Les règles conditionnelles dépendent des informations détectables dans le nom ou les métadonnées disponibles.</li>
+          <li>En cas d'ambiguïté, l'aperçu fait foi : il faut toujours le vérifier avant de valider.</li>
+          <li>L'application renomme les fichiers ; elle ne modifie pas le contenu audio, vidéo ou documentaire.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Résumé rapide</h2>
+        <p>RECAST est un outil local de renommage assisté : il analyse les fichiers, interprète une consigne, simule le résultat, vérifie les risques, puis applique le renommage seulement après validation. Cette approche permet d'aller vite sur des lots complexes tout en gardant une maîtrise humaine sur le résultat final.</p>
+      </section>
+    </main>
+
+    <footer>
+      RECAST — Guide d'utilisation en français. Ce guide décrit le comportement fonctionnel de l'application de manière volontairement générale.
+    </footer>
+  </div>
+</body>
+</html>
