@@ -8,21 +8,21 @@
   <style>
     :root{
       --ink:#13201f; --muted:#4f6461; --teal:#1f625b; --teal2:#3f8f86; --amber:#f2c14e;
-      --bg:#bfd5d1; --card:#edf6f4; --line:#a6c2bd; --shadow:0 10px 34px rgba(16,40,36,.09);
+      --bg:#a8c8c2; --card:#e6f3f0; --line:#93b6af; --shadow:0 10px 34px rgba(16,40,36,.10);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:
-      radial-gradient(1100px 520px at 8% -5%, rgba(58,138,128,.28), transparent 60%),
-      radial-gradient(900px 420px at 92% 8%, rgba(242,193,78,.12), transparent 55%),
-      linear-gradient(180deg,#b4ccc7 0%, #c9ded9 240px, #bfd5d1 100%)}
+      radial-gradient(1100px 520px at 8% -5%, rgba(58,138,128,.36), transparent 60%),
+      radial-gradient(900px 420px at 92% 8%, rgba(242,193,78,.14), transparent 55%),
+      linear-gradient(180deg,#99bdb6 0%, #b7d4cd 240px, #a8c8c2 100%)}
     .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
 
     /* HERO */
     .hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;overflow:hidden;background:#26413d;border-bottom:1px solid #9fbab5}
     .hero-bg{position:absolute;inset:0;background:url('assets/hero-recast.jpg') center 18%/cover no-repeat;filter:saturate(.6) brightness(.8) sepia(.14) hue-rotate(-8deg);transform:scale(1.02);opacity:.6}
     .hero::before{content:"";position:absolute;inset:0;background:
-      linear-gradient(180deg, rgba(38,65,61,.34) 0%, rgba(42,72,68,.38) 30%, rgba(40,70,66,.74) 72%, rgba(191,213,209,.97) 100%),
+      linear-gradient(180deg, rgba(38,65,61,.34) 0%, rgba(42,72,68,.38) 30%, rgba(40,70,66,.74) 72%, rgba(168,200,194,.97) 100%),
       radial-gradient(ellipse at 18% 18%, rgba(242,193,78,.18), transparent 42%),
       radial-gradient(ellipse at 78% 28%, rgba(79,156,146,.24), transparent 42%);z-index:1}
     .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(30,54,51,.42) 0%, rgba(52,88,83,.16) 45%, rgba(38,66,62,.30) 100%);z-index:1}
@@ -40,7 +40,7 @@
 
     /* CONTENT */
     main{padding:28px 0 56px}
-    .section{background:linear-gradient(180deg,#f3faf8 0%, var(--card) 100%);border:1px solid var(--line);border-radius:18px;padding:30px 30px;margin:0 0 18px;box-shadow:var(--shadow)}
+    .section{background:linear-gradient(180deg,#eaf6f3 0%, var(--card) 100%);border:1px solid var(--line);border-radius:18px;padding:30px 30px;margin:0 0 18px;box-shadow:var(--shadow)}
     .kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2);margin-bottom:10px}
     h2{margin:0 0 12px;font-size:28px;line-height:1.2;color:var(--ink)}
     h3{margin:18px 0 8px;font-size:16px;color:var(--ink)}
@@ -48,15 +48,15 @@
     ul{margin:0 0 12px 20px;padding:0}
     li{margin:0 0 8px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:10px}
-    .box{border:1px solid #a9c6c0;border-radius:14px;padding:18px 18px;background:linear-gradient(180deg,#f4faf8,#e4f1ee)}
+    .box{border:1px solid #95b8b1;border-radius:14px;padding:18px 18px;background:linear-gradient(180deg,#eaf5f2,#d7eae5)}
     .box h3{margin:0 0 8px;color:var(--teal);font-size:16px}
     .box p{margin:0;color:#33404d;font-size:15px}
     table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14px;overflow:hidden;border-radius:10px}
     th,td{border:1px solid var(--line);padding:11px 12px;vertical-align:top;text-align:left}
     th{background:#1d5a54;color:#f4fbfa;font-weight:700;border-color:#2a6a64}
-    tr:nth-child(even) td{background:#e4f1ee}
-    tr:nth-child(odd) td{background:#f3faf8}
-    code{background:#d9ebe7;padding:2px 6px;border-radius:6px;font-size:.92em;color:#1c3f3c}
+    tr:nth-child(even) td{background:#d7eae5}
+    tr:nth-child(odd) td{background:#eaf6f3}
+    code{background:#cfe6e1;padding:2px 6px;border-radius:6px;font-size:.92em;color:#1c3f3c}
     .note{border-left:4px solid var(--amber);padding:12px 16px;background:#fffaf0;border-radius:0 12px 12px 0;color:#5a4a1a}
 
     /* screenshots */
