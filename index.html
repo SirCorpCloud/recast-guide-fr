@@ -19,29 +19,26 @@
     .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
 
     /* HERO */
-    .hero{position:relative;min-height:76vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#d5e9e4 0%,#eef7f5 48%,#c3ddd7 100%);border-bottom:1px solid #9dbdb6}
+    .hero{position:relative;min-height:74vh;display:flex;align-items:flex-end;overflow:hidden;background:#3c5d58;border-bottom:1px solid #9fbab5}
+    .hero-bg{position:absolute;inset:0;background:url('assets/hero-recast.jpg') center 12%/cover no-repeat;opacity:.82;filter:saturate(.9) brightness(1.06);transform:scale(1.02)}
     .hero::before{content:"";position:absolute;inset:0;background:
-      radial-gradient(900px 520px at 88% 14%, rgba(242,193,78,.24), transparent 62%),
-      radial-gradient(760px 480px at 4% 88%, rgba(63,143,134,.20), transparent 60%),
-      linear-gradient(rgba(19,32,31,.038) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(19,32,31,.038) 1px, transparent 1px);
-      background-size:auto,auto,34px 34px,34px 34px;z-index:0}
-    .hero-ambient{position:absolute;right:-12%;top:-14%;width:58%;height:128%;background:url('assets/hero-recast.jpg') center top/cover no-repeat;opacity:.14;filter:blur(9px) saturate(.85);transform:rotate(-7deg);z-index:0;pointer-events:none}
-    .hero-inner{position:relative;z-index:2;width:100%;max-width:1020px;margin:0 auto;padding:64px 20px 56px;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
-    .eyebrow::before{content:"";width:28px;height:3px;background:#e08a1e;border-radius:2px}
-    .hero h1{margin:0;font-size:clamp(44px,7.5vw,82px);line-height:.95;letter-spacing:.01em;color:#13201f;font-weight:800}
-    .hero h1 span{display:block;color:#c87512;font-size:.34em;letter-spacing:.07em;font-weight:700;margin-top:16px;text-transform:uppercase}
-    .lead{margin:22px 0 0;max-width:520px;font-size:18px;line-height:1.7;color:#314c49}
+      linear-gradient(180deg, rgba(28,56,52,.26) 0%, rgba(30,58,54,.24) 36%, rgba(26,54,50,.58) 76%, rgba(32,62,58,.80) 100%),
+      radial-gradient(ellipse at 18% 15%, rgba(242,193,78,.18), transparent 45%),
+      radial-gradient(ellipse at 82% 30%, rgba(79,156,146,.20), transparent 42%);z-index:1}
+    .hero::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(180deg, transparent 0%, transparent 84%, rgba(168,200,194,.92) 100%),
+      linear-gradient(90deg, rgba(22,48,45,.40) 0%, rgba(28,56,52,.08) 48%, rgba(24,50,47,.18) 100%);z-index:1}
+    .hero-content{position:relative;z-index:2;padding:72px 20px 48px;max-width:1020px;margin:0 auto;width:100%}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d7ece8;margin-bottom:18px}
+    .eyebrow::before{content:"";width:28px;height:2px;background:var(--amber);border-radius:2px}
+    .hero h1{margin:0;font-size:clamp(42px,8vw,84px);line-height:.95;letter-spacing:.01em;color:#f7fbfb;font-weight:800;text-shadow:0 3px 26px rgba(16,32,30,.34)}
+    .hero h1 span{display:block;color:#f2c14e;font-size:.34em;letter-spacing:.08em;font-weight:700;margin-top:14px;text-transform:uppercase}
+    .lead{margin:22px 0 0;max-width:760px;font-size:18px;line-height:1.75;color:#e3eeec;text-shadow:0 1px 10px rgba(16,32,30,.20)}
     .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-    .badge{font-size:12px;font-weight:700;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.78);color:#1c4641;border:1px solid #a7c7c0;box-shadow:0 2px 10px rgba(16,40,36,.05)}
-    .badge.accent{background:#fff2d6;border-color:#e7b65c;color:#7a4b06}
-    .scroll{margin-top:30px;display:inline-flex;align-items:center;gap:10px;color:var(--teal);text-decoration:none;font-size:13px;font-weight:700}
-    .scroll .dot{width:30px;height:30px;border-radius:50%;border:1px solid #8fb4ad;background:rgba(255,255,255,.6);display:grid;place-items:center}
-    .hero-visual{position:relative}
-    .hero-visual::before{content:"";position:absolute;inset:-14px -16px 16px 18px;border:1.5px solid rgba(31,98,91,.32);border-radius:22px;transform:rotate(3.5deg);z-index:0}
-    .hero-visual::after{content:"";position:absolute;right:-20px;bottom:-20px;width:128px;height:128px;border-radius:50%;background:rgba(242,193,78,.42);z-index:0}
-    .hero-shot{position:relative;z-index:1;display:block;width:100%;max-height:560px;object-fit:cover;object-position:top center;border-radius:16px;border:1px solid #9fbdb6;box-shadow:0 26px 64px rgba(16,40,36,.24);background:#fff}
+    .badge{font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.14);color:#f2f8f7;border:1px solid rgba(226,239,236,.30);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    .badge.accent{background:rgba(242,193,78,.20);border-color:rgba(242,193,78,.42);color:#ffe8a8}
+    .scroll{margin-top:28px;display:inline-flex;align-items:center;gap:10px;color:#d6e6e3;text-decoration:none;font-size:13px;font-weight:600}
+    .scroll .dot{width:30px;height:30px;border-radius:50%;border:1px solid rgba(226,239,236,.36);display:grid;place-items:center}
 
     /* CONTENT */
     main{padding:28px 0 56px}
@@ -75,9 +72,7 @@
     footer .line{width:64px;height:3px;background:linear-gradient(90deg,var(--teal2),var(--amber));border-radius:3px;margin:0 auto 16px}
 
     @media (max-width:700px){
-      .hero{min-height:auto}
-      .hero-inner{grid-template-columns:1fr;gap:30px;padding:48px 20px}
-      .hero-visual{max-width:420px}
+      .hero{min-height:62vh}
       .hero-content{padding:56px 20px 34px}
       .lead{font-size:16px}
       .section{padding:24px 20px}
@@ -87,23 +82,18 @@
 </head>
 <body>
   <header class="hero">
-    <div class="hero-ambient" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow">Guide d'utilisation — Français</div>
-        <h1>RECAST<span>Renommage par lots, en local sur Mac</span></h1>
-        <p class="lead">RECAST transforme des noms de fichiers hétérogènes en noms cohérents, lisibles et exploitables. L'application analyse les éléments, interprète une consigne, montre un aperçu, puis n'applique les changements qu'après validation.</p>
-        <div class="badges">
-          <span class="badge accent">Aperçu obligatoire</span>
-          <span class="badge">Fonctionne en local sur Mac</span>
-          <span class="badge">Aucune connexion Internet requise</span>
-          <span class="badge">Annulation possible</span>
-        </div>
-        <a class="scroll" href="#contenu"><span class="dot">↓</span>Voir le guide</a>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="eyebrow">Guide d'utilisation — Français</div>
+      <h1>RECAST<span>Renommage par lots, en local sur Mac</span></h1>
+      <p class="lead">RECAST transforme des noms de fichiers hétérogènes en noms cohérents, lisibles et exploitables. L'application analyse les éléments, interprète une consigne, montre un aperçu, puis n'applique les changements qu'après validation.</p>
+      <div class="badges">
+        <span class="badge accent">Aperçu obligatoire</span>
+        <span class="badge">Fonctionne en local sur Mac</span>
+        <span class="badge">Aucune connexion Internet requise</span>
+        <span class="badge">Annulation possible</span>
       </div>
-      <div class="hero-visual">
-        <img class="hero-shot" src="assets/hero-recast.jpg" alt="Aperçu de l'interface RECAST avec renommage en cours">
-      </div>
+      <a class="scroll" href="#contenu"><span class="dot">↓</span>Voir le guide</a>
     </div>
   </header>
 
